@@ -1,0 +1,208 @@
+.image-gen-page {
+  .slideDown {
+    animation: slideDown 0.3s ease;
+  }
+  
+  .image-card {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 
+        inset 4px 4px 8px rgba(255, 255, 255, 0.6),
+        inset -4px -4px 8px rgba(175, 164, 146, 0.4),
+        12px 12px 24px rgba(175, 164, 146, 0.25);
+    }
+    
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+    
+    &:hover .image-overlay {
+      opacity: 1;
+    }
+  }
+  
+  .progress-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--color-progress) calc(var(--progress) * 1%),
+      theme('colors.card') calc(var(--progress) * 1%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      background: theme('colors.canvas');
+      border-radius: 50%;
+    }
+    
+    .progress-text {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: bold;
+    }
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+    
+    &.success {
+      @apply bg-green-100 text-green-800;
+    }
+    
+    &.processing {
+      @apply bg-blue-100 text-blue-800;
+      animation: pulse 1.5s infinite;
+    }
+    
+    &.pending {
+      @apply bg-yellow-100 text-yellow-800;
+    }
+    
+    &.failed {
+      @apply bg-red-100 text-red-800;
+    }
+  }
+  
+  .workflow-node {
+    @apply p-2 rounded-clay-sm bg-card flex items-center gap-2;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      transform: translateX(4px);
+      @apply bg-card/70;
+    }
+    
+    &.input {
+      border-left: 3px solid theme('colors.green.500');
+    }
+    
+    &.process {
+      border-left: 3px solid theme('colors.blue.500');
+    }
+    
+    &.output {
+      border-left: 3px solid theme('colors.purple.500');
+    }
+  }
+  
+  .comfyui-status {
+    position: relative;
+    padding-left: 1.5rem;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+      animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    
+    &.connected::before {
+      color: theme('colors.green.500');
+    }
+    
+    &.disconnected::before {
+      color: theme('colors.red.500');
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: translateY(-50%) scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.image-loading {
+  background: linear-gradient(90deg, theme('colors.card') 25%, theme('colors.card/70') 50%, theme('colors.card') 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+  .image-gen-page {
+    .grid-cols-12 {
+      grid-template-columns: 1fr;
+    }
+    
+    .col-span-4,
+    .col-span-8 {
+      grid-column: span 12;
+    }
+    
+    .grid-cols-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .image-gen-page {
+    .grid-cols-3 {
+      grid-template-columns: 1fr;
+    }
+    
+    .grid-cols-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+}

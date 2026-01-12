@@ -1,0 +1,62 @@
+.settings-tab-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 标签页按钮悬停效果 */
+.clay-card button:not(:disabled):hover {
+  background: var(--canvas-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.clay-card button[style*="linear-gradient"]:hover {
+  opacity: 0.9;
+}
+
+/* 输入框组样式 */
+.settings-tab-content .clay-input {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.settings-tab-content label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* 复选框样式 */
+.settings-tab-content input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--accent-mint);
+}
+
+/* 测试结果样式 */
+.test-result {
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.test-result.success {
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.test-result.error {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}

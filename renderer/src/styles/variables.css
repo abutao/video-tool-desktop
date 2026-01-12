@@ -1,0 +1,66 @@
+/* 
+ * Claymorphism 配色变量
+ * 严格遵守开发文档要求的色值规范
+ */
+
+:root {
+  /* ===== 背景色（Canvas） ===== */
+  --canvas-bg: #F9F6F0;          /* 极浅的暖米白，模拟桌面 */
+  --card-bg: #F0EBE0;            /* 比背景稍深的暖灰，用于内容块 */
+  
+  /* ===== 主色调（珊瑚红） ===== */
+  --primary-coral: #E85D75;      /* 粘土质感的珊瑚红 */
+  --primary-highlight: #F49CAF;  /* 高光 */
+  --primary-shadow: #A83C4F;     /* 投影 */
+  
+  /* ===== 辅助色 1（豆沙粉） ===== */
+  --secondary-pink: #D85A8F;     /* 女性向功能区、次要按钮 */
+  --secondary-highlight: #E88CB4; /* 高光 */
+  --secondary-shadow: #A03F6A;   /* 投影 */
+  
+  /* ===== 辅助色 2（薄荷青） ===== */
+  --accent-mint: #0ECCBB;        /* 男性向功能区、进度条、信息提示 */
+  --accent-mint-highlight: #3DE0CF; /* 高光 */
+  --accent-mint-shadow: #0A9D8E; /* 投影 */
+  
+  /* ===== 辅助色 3（奶油黄） ===== */
+  --accent-yellow: #F2D552;      /* "新功能"标签、"热门"标签、警告提示 */
+  --accent-yellow-highlight: #F7E588; /* 高光 */
+  --accent-yellow-shadow: #C5A82F; /* 投影 */
+  
+  /* ===== 文字色 ===== */
+  --text-primary: #334155;       /* 深灰，保证可读性 */
+  --text-secondary: #94A3B8;     /* 中灰 */
+  --text-light: #CBD5E1;         /* 浅灰 */
+  --text-white: #FFFFFF;         /* 纯白 */
+  
+  /* ===== 阴影参数（拟态化双阴影） ===== */
+  --shadow-light: 6px 6px 12px rgba(0, 0, 0, 0.08),    /* 深色投影（右下） */
+                  -4px -4px 8px rgba(255, 255, 255, 0.6); /* 浅色高光（左上） */
+  
+  --shadow-sm: 3px 3px 6px rgba(0, 0, 0, 0.06),
+               -2px -2px 4px rgba(255, 255, 255, 0.5);
+  
+  --shadow-lg: 10px 10px 20px rgba(0, 0, 0, 0.1),
+               -6px -6px 12px rgba(255, 255, 255, 0.7);
+  
+  /* ===== 圆角参数 ===== */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  
+  /* ===== 间距参数 ===== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* ===== 状态颜色 ===== */
+  --status-pending: #94A3B8;     /* 待处理 - 灰色 */
+  --status-running: #0ECCBB;     /* 进行中 - 薄荷青 */
+  --status-success: #10B981;     /* 已完成 - 绿色 */
+  --status-error: #EF4444;       /* 失败 - 红色 */
+  --status-warning: #F2D552;     /* 警告 - 奶油黄 */
+}

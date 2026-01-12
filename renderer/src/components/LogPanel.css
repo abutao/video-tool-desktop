@@ -1,0 +1,353 @@
+.log-panel-container {
+  background: #1f2937;
+  color: #e5e7eb;
+  border-top: 1px solid #374151;
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  min-height: 200px;
+  max-height: 40vh;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.log-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #111827;
+  border-bottom: 1px solid #374151;
+}
+
+.log-panel-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.log-panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.log-panel-badge {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.log-panel-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-panel-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid #374151;
+  background: #374151;
+  color: #e5e7eb;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+
+.log-panel-button:hover {
+  background: #4b5563;
+  border-color: #6b7280;
+}
+
+.log-panel-button.auto-scroll {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #10b981;
+}
+
+.log-panel-button.auto-scroll:hover {
+  background: rgba(16, 185, 129, 0.3);
+}
+
+.log-panel-button.clear {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ef4444;
+}
+
+.log-panel-button.clear:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+.log-panel-button.manual-mode {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #f59e0b;
+}
+
+.log-panel-button.manual-mode:hover {
+  background: rgba(245, 158, 11, 0.3);
+}
+
+.log-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-item {
+  margin-bottom: 2px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: transparent;
+  transition: background-color 0.1s ease;
+}
+
+.log-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.log-item-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.log-item-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.log-item-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.log-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.log-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  font-size: 11px;
+}
+
+.log-item-time {
+  color: #9ca3af;
+  font-family: inherit;
+}
+
+.log-item-source {
+  color: #9ca3af;
+  background: rgba(156, 163, 175, 0.1);
+  padding: 1px 4px;
+  border-radius: 2px;
+  border: 1px solid rgba(156, 163, 175, 0.2);
+  font-family: inherit;
+}
+
+.log-item-type {
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.log-item-type.info {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.log-item-type.success {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.log-item-type.warning {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.log-item-type.error {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.log-item-message {
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.log-item-message.info {
+  color: #d1d5db;
+}
+
+.log-item-message.success {
+  color: #6ee7b7;
+}
+
+.log-item-message.warning {
+  color: #fde68a;
+}
+
+.log-item-message.error {
+  color: #fca5a5;
+}
+
+.log-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #9ca3af;
+  text-align: center;
+  height: 100%;
+  width: 100%;
+}
+
+.log-empty-icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+
+.log-empty-text {
+  margin: 0;
+  font-size: 13px;
+}
+
+.log-scroll-anchor {
+  height: 1px;
+  width: 1px;
+}
+
+/* 滚动条样式 */
+.log-panel-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.log-panel-content::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+.log-panel-content::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+.log-panel-content::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* 下拉选择框样式 */
+.log-filter-select {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  min-width: 120px;
+  padding: 4px;
+  border: 1px solid #374151;
+  background: #111827;
+  color: #e5e7eb;
+  border-radius: 4px;
+  font-size: 11px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.log-filter-select option {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 4px;
+}
+
+@media (max-width: 768px) {
+  .log-panel-header {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .log-panel-header-left,
+  .log-panel-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .log-panel-content {
+    font-size: 12px;
+  }
+
+  .log-item {
+    padding: 8px 12px;
+  }
+
+  .log-panel-button {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .log-filter-select {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .log-panel-header {
+    padding: 8px;
+  }
+
+  .log-panel-title {
+    font-size: 12px;
+  }
+
+  .log-panel-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .log-item-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .log-item-message {
+    font-size: 12px;
+  }
+}

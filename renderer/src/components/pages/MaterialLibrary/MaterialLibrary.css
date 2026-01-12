@@ -1,0 +1,236 @@
+.material-library-page {
+  .tab-content {
+    animation: fadeIn 0.3s ease;
+  }
+
+  .tab-buttons {
+    .clay-button {
+      min-width: 140px;
+      justify-content: center;
+    }
+
+    .clay-button.accent {
+      background: linear-gradient(135deg, var(--accent-mint) 0%, var(--accent-mint-shadow) 100%);
+      color: white;
+      box-shadow: var(--shadow-light);
+    }
+  }
+  
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  
+  .role-card,
+  .scene-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 
+        inset 4px 4px 8px rgba(255, 255, 255, 0.6),
+        inset -4px -4px 8px rgba(175, 164, 146, 0.4),
+        12px 12px 24px rgba(175, 164, 146, 0.25);
+    }
+    
+    &.selected {
+      border: 2px solid theme('colors.coral-red');
+      background-color: theme('colors.coral-red/0.1');
+    }
+  }
+  
+  .variable-tag {
+    @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium transition-all;
+  }
+  
+  .variable-tag.used {
+    @apply bg-green-100 text-green-800 border border-green-200;
+  }
+  
+  .variable-tag.unused {
+    @apply bg-gray-100 text-gray-500 border border-gray-200;
+  }
+  
+  .json-editor {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  
+  .draggable-node {
+    user-select: none;
+    cursor: move;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+    
+    &.selected {
+      border-color: theme('colors.coral-red');
+      box-shadow: 0 0 0 2px theme('colors.coral-red/0.3');
+    }
+  }
+  
+  .connection-line {
+    stroke: theme('colors.mint-green');
+    stroke-width: 2;
+    fill: none;
+    marker-end: url(#arrowhead);
+  }
+  
+  .workflow-canvas {
+    background-color: theme('colors.card');
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  /* 面包屑导航 */
+  .breadcrumb {
+    @apply flex items-center text-sm;
+    
+    .separator {
+      @apply mx-2 text-gray-400;
+    }
+    
+    .item {
+      @apply text-text-secondary hover:text-text-primary transition-colors;
+      
+      &.active {
+        @apply text-text-primary font-medium;
+      }
+    }
+  }
+  
+  /* 统计卡片动画 */
+  .stat-card {
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        inset 4px 4px 8px rgba(255, 255, 255, 0.6),
+        inset -4px -4px 8px rgba(175, 164, 146, 0.4),
+        8px 8px 16px rgba(175, 164, 146, 0.25);
+    }
+  }
+  
+  /* 标签页切换动画 */
+  .tab-button {
+    position: relative;
+    overflow: hidden;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: currentColor;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    &.active::after {
+      width: 80%;
+    }
+  }
+  
+  /* 滚动条样式 */
+  .template-list {
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      @apply bg-card rounded-full;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      @apply bg-gray-300 rounded-full hover:bg-gray-400;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+  .material-library-page {
+    .grid-cols-12 {
+      grid-template-columns: 1fr;
+    }
+    
+    .col-span-3 {
+      grid-column: span 12;
+    }
+    
+    .col-span-9 {
+      grid-column: span 12;
+    }
+    
+    .template-grid {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .material-library-page {
+    .template-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .grid-cols-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .material-library-page {
+    .template-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .grid-cols-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+}

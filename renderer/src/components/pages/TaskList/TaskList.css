@@ -1,0 +1,274 @@
+/* 任务列表页面样式 */
+
+.task-list-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-md);
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+}
+
+.filter-bar .clay-select,
+.filter-bar .clay-input {
+  flex: 1;
+  max-width: 250px;
+}
+
+/* 批量操作栏 */
+.batch-operations {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  flex-wrap: wrap;
+}
+
+/* 任务统计 */
+.task-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--accent-mint), var(--accent-mint-shadow));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  color: white;
+  font-size: 13px;
+}
+
+.task-stats .stat-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.task-stats .stat-value {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* 表格容器 */
+.table-container {
+  flex: 1;
+  overflow: auto;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;  /* 固定表格布局 */
+}
+
+.task-table thead {
+  position: sticky;
+  top: 0;
+  background: var(--canvas-bg);
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.task-table th {
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--card-bg);
+  white-space: nowrap;
+}
+
+.task-table td {
+  padding: 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  white-space: nowrap;  /* 不换行 */
+  overflow: hidden;     /* 隐藏溢出 */
+  text-overflow: ellipsis;  /* 文本溢出显示省略号 */
+  height: 40px;         /* 固定行高 40px */
+  max-height: 40px;
+  line-height: 20px;    /* 行高设置为单行文本高度 */
+}
+
+.task-table tbody tr {
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.task-table tbody tr:hover {
+  background: var(--canvas-bg);
+}
+
+.task-table tbody tr.selected {
+  background: rgba(14, 204, 187, 0.1);
+}
+
+/* 可编辑单元格 */
+.task-table td.editable {
+  cursor: text;
+  position: relative;
+}
+
+.task-table td.editable:hover::after {
+  content: '双击编辑';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 固定列宽 */
+.task-table th:nth-child(1),
+.task-table td:nth-child(1) { width: 40px; }  /* 复选框 */
+.task-table th:nth-child(2),
+.task-table td:nth-child(2) { width: 50px; }  /* 序号 */
+.task-table th:nth-child(3),
+.task-table td:nth-child(3) { width: 100px; } /* ID */
+.task-table th:nth-child(4),
+.task-table td:nth-child(4) { width: 150px; } /* 商品名 */
+
+/* 编辑弹窗 */
+.edit-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.edit-modal {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edit-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg);
+  border-bottom: 2px solid var(--canvas-bg);
+  background: linear-gradient(135deg, var(--primary-coral), var(--primary-shadow));
+  color: white;
+}
+
+.edit-modal-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.edit-modal-body {
+  padding: var(--spacing-lg);
+}
+
+.edit-modal-field {
+  margin-bottom: var(--spacing-lg);
+}
+
+.edit-modal-field label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.edit-modal-field textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.edit-modal-hint {
+  margin-top: var(--spacing-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.edit-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--canvas-bg);
+}
+
+/* 导入对话框 */
+.import-dialog {
+  padding: var(--spacing-xl);
+}
+
+.import-drop-zone {
+  border: 2px dashed var(--text-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.import-drop-zone:hover,
+.import-drop-zone.drag-over {
+  border-color: var(--accent-mint);
+  background: rgba(14, 204, 187, 0.05);
+}
+
+.import-result {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--canvas-bg);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+.import-result.success {
+  border-left: 4px solid var(--status-success);
+}
+
+.import-result.error {
+  border-left: 4px solid var(--status-error);
+}

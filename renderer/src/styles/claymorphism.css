@@ -1,0 +1,185 @@
+/* Claymorphism设计风格 - 基础样式 */
+
+/* 卡片样式 */
+.clay-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.clay-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* 按钮样式 */
+.clay-button {
+  border-radius: 16px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.clay-button.primary {
+  background: var(--primary-coral);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.clay-button.primary:hover {
+  box-shadow: var(--shadow-light);
+  transform: translateY(-2px);
+}
+
+.clay-button.secondary {
+  background: var(--secondary-pink);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.clay-button.accent {
+  background: var(--accent-mint);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.clay-button.warning {
+  background: var(--accent-yellow);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.clay-button.ghost {
+  background: transparent;
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+.clay-button.ghost:hover {
+  background: var(--card-bg);
+}
+
+/* 输入框样式 */
+.clay-input {
+  background: var(--canvas-bg);
+  border: none;
+  border-radius: 16px;
+  padding: 10px 16px;
+  color: var(--text-primary);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.06),
+              inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+  transition: all 0.2s;
+  outline: none;
+}
+
+.clay-input:focus {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.08),
+              inset -3px -3px 6px rgba(255, 255, 255, 0.6);
+}
+
+/* 选择框样式 */
+.clay-select {
+  background: var(--canvas-bg);
+  border: none;
+  border-radius: 16px;
+  padding: 10px 16px;
+  color: var(--text-primary);
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.06),
+              inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  outline: none;
+}
+
+/* 状态标签 */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 表格样式 */
+.clay-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+}
+
+.clay-table thead {
+  background: var(--canvas-bg);
+}
+
+.clay-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.clay-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.clay-table tbody tr:hover {
+  background: var(--canvas-bg);
+}
+
+/* 复选框样式 */
+.clay-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  appearance: none;
+  background: var(--card-bg);
+  border: 2px solid transparent;
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.05),
+              inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+  transition: all 0.2s;
+}
+
+.clay-checkbox:checked {
+  background: var(--primary-coral);
+  border-color: var(--primary-coral);
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 加载旋转 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}

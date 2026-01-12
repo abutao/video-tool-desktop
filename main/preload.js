@@ -5,11 +5,18 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // 对话框API
   openFileDialog: (options) => ipcRenderer.invoke('dialog:openFile', options),
   saveFileDialog: (options) => ipcRenderer.invoke('dialog:saveFile', options),
+  openFolderDialog: (options) => ipcRenderer.invoke('dialog:openFolder', options),
   
   // 文件系统API
   readFile: (filePath) => ipcRenderer.invoke('fs:readFile', filePath),
   writeFile: (filePath, content) => ipcRenderer.invoke('fs:writeFile', filePath, content),
   exists: (filePath) => ipcRenderer.invoke('fs:exists', filePath),
+  
+  // 插件管理API
+  scanPlugins: () => ipcRenderer.invoke('plugin:scan'),
+  getPluginConfig: (pluginId) => ipcRenderer.invoke('plugin:getConfig', { pluginId }),
+  updatePluginConfig: (pluginId, config) => ipcRenderer.invoke('plugin:updateConfig', { pluginId, config }),
+  importPlugin: (sourcePath) => ipcRenderer.invoke('plugin:import', { sourcePath }),
   
   // 应用路径
   getAppPath: () => ipcRenderer.invoke('get-app-path'),

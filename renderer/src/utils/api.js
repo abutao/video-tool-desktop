@@ -154,6 +154,121 @@ export const settingsAPI = {
 };
 
 /**
+ * 插件API
+ */
+// 统一的HTTP请求函数
+const httpRequest = async (url, options = {}) => {
+  try {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP ${response.status}: ${errorText}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    // 网络错误，可能是后端服务没有运行
+    if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+      const friendlyError = new Error('无法连接到后端服务，请确保后端服务正在运行在 http://127.0.0.1:5000');
+      friendlyError.originalError = error;
+      throw friendlyError;
+    }
+    throw error;
+  }
+};
+
+export const pluginAPI = {
+  // 获取视频插件列表
+  getVideoPlugins: async () => {
+    try {
+      console.log('[API] 请求插件列表: http://127.0.0.1:5000/api/plugins/video');
+      const data = await httpRequest('http://127.0.0.1:5000/api/plugins/video');
+      console.log('[API] 响应数据:', data);
+      return data;
+    } catch (error) {
+      console.error('[API] 获取插件列表异常:', error);
+      return {
+        success: false,
+        message: error.message || '网络请求失败，请确保后端服务正在运行',
+        plugins: []
+      };
+    }
+  },
+  
+  // 获取插件配置
+  getPluginConfig: async (pluginId) => {
+    try {
+      const data = await httpRequest(`http://127.0.0.1:5000/api/plugins/video/${pluginId}/config`);
+      return data;
+    } catch (error) {
+      console.warn('获取插件配置失败:', error);
+      return {
+        success: false,
+        message: error.message,
+        config: {}
+      };
+    }
+  },
+  
+  // 更新插件配置
+  updatePluginConfig: async (pluginId, config) => {
+    try {
+      const data = await httpRequest(`http://127.0.0.1:5000/api/plugins/video/${pluginId}/config`, {
+        method: 'POST',
+        body: JSON.stringify(config),
+      });
+      return data;
+    } catch (error) {
+      console.warn('更新插件配置失败:', error);
+      return {
+        success: false,
+        message: error.message
+      };
+    }
+  },
+  
+  // 测试插件连接
+  testPluginConnection: async (pluginId) => {
+    try {
+      const data = await httpRequest(`http://127.0.0.1:5000/api/plugins/video/${pluginId}/test`, {
+        method: 'POST',
+      });
+      return data;
+    } catch (error) {
+      console.warn('测试插件连接失败:', error);
+      return {
+        success: false,
+        message: error.message
+      };
+    }
+  },
+  
+  // 导入插件
+  importPlugin: async (pluginPath) => {
+    try {
+      const data = await httpRequest('http://127.0.0.1:5000/api/plugins/video/import', {
+        method: 'POST',
+        body: JSON.stringify({ path: pluginPath }),
+      });
+      return data;
+    } catch (error) {
+      console.warn('导入插件失败:', error);
+      return {
+        success: false,
+        message: error.message
+      };
+    }
+  },
+};
+
+/**
  * 素材库API
  */
 export const materialAPI = {
@@ -193,4 +308,5 @@ export default {
   taskAPI,
   settingsAPI,
   materialAPI,
+  pluginAPI,
 };

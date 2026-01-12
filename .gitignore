@@ -121,3 +121,6 @@ dist/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Plugin directories
+plugins/

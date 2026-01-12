@@ -1,3 +1,14 @@
+# -*- coding: utf-8 -*-
+import sys
+import io
+# 设置标准输出和错误输出为 UTF-8 编码（Windows 兼容）
+if sys.platform == 'win32':
+    try:
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+        sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+    except AttributeError:
+        pass  # 如果已经是 TextIOWrapper，跳过
+
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
@@ -7,6 +18,7 @@ import sqlite3
 import json
 import os
 import asyncio
+import traceback
 from datetime import datetime
 import pandas as pd
 from pathlib import Path
@@ -47,6 +59,25 @@ class AIRequest(BaseModel):
     taskId: Optional[str] = None
 
 app = FastAPI(title="视频生成工具后端", version="0.1.0")
+
+# 健康检查端点
+@app.get("/")
+async def root():
+    """健康检查端点"""
+    return {
+        "status": "ok",
+        "message": "后端服务运行正常",
+        "version": "0.1.0"
+    }
+
+@app.get("/health")
+async def health():
+    """健康检查端点（更明确的路径）"""
+    return {
+        "status": "healthy",
+        "service": "视频生成工具后端",
+        "version": "0.1.0"
+    }
 
 # CORS配置
 app.add_middleware(
@@ -148,7 +179,7 @@ def insert_default_settings():
 @app.on_event("startup")
 async def startup():
     init_db()
-    print("✅ 数据库初始化完成")
+    print("[Backend] 数据库初始化完成")
 
 # API端点
 @app.get("/")
@@ -435,6 +466,131 @@ async def generate_ai_content(request: AIRequest):
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"AI生成失败: {str(e)}")
+
+# 插件管理
+from services.plugin_service import get_plugin_service
+
+@app.get("/api/plugins/video")
+async def get_video_plugins():
+    """获取所有视频插件列表"""
+    try:
+        plugin_service = get_plugin_service()
+        print(f"[API] 开始扫描插件，插件目录: {plugin_service.plugins_dir}")
+        plugins = plugin_service.scan_plugins()
+        print(f"[API] 扫描完成，返回 {len(plugins)} 个插件")
+        
+        # 返回插件信息
+        return {
+            "success": True,
+            "plugins": plugins,
+            "count": len(plugins),
+            "plugins_dir": str(plugin_service.plugins_dir)
+        }
+    except Exception as e:
+        error_msg = f"获取插件列表失败: {str(e)}"
+        print(f"[API] 错误: {error_msg}")
+        traceback.print_exc()
+        return {
+            "success": False,
+            "message": error_msg,
+            "plugins": [],
+            "count": 0
+        }
+
+@app.get("/api/plugins/video/{plugin_id}/config")
+async def get_plugin_config(plugin_id: str):
+    """获取插件配置"""
+    try:
+        plugin_service = get_plugin_service()
+        config = plugin_service.get_plugin_config(plugin_id)
+        return {
+            "success": True,
+            "config": config
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"获取插件配置失败: {str(e)}")
+
+@app.post("/api/plugins/video/{plugin_id}/config")
+async def update_plugin_config(plugin_id: str, config: Dict[str, Any]):
+    """更新插件配置"""
+    try:
+        plugin_service = get_plugin_service()
+        success = plugin_service.update_plugin_config(plugin_id, config)
+        return {
+            "success": success,
+            "message": "配置已更新" if success else "配置更新失败"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"更新插件配置失败: {str(e)}")
+
+@app.post("/api/plugins/video/{plugin_id}/test")
+async def test_plugin_connection(plugin_id: str):
+    """测试插件连接"""
+    try:
+        plugin_service = get_plugin_service()
+        result = plugin_service.test_plugin_connection(plugin_id)
+        return result
+    except Exception as e:
+        return {
+            "success": False,
+            "message": f"测试失败: {str(e)}"
+        }
+
+@app.post("/api/plugins/video/import")
+async def import_plugin(plugin_path: dict):
+    """导入插件（从指定路径复制到插件目录）"""
+    try:
+        import shutil
+        from pathlib import Path
+        
+        source_path = plugin_path.get('path')
+        if not source_path:
+            raise HTTPException(status_code=400, detail="未提供插件路径")
+        
+        source_dir = Path(source_path)
+        if not source_dir.exists() or not source_dir.is_dir():
+            raise HTTPException(status_code=400, detail="插件路径不存在或不是目录")
+        
+        # 检查是否包含 main.py
+        main_py = source_dir / "main.py"
+        if not main_py.exists():
+            raise HTTPException(status_code=400, detail="插件目录中未找到 main.py 文件")
+        
+        plugin_service = get_plugin_service()
+        plugins_dir = plugin_service.plugins_dir
+        
+        # 使用源目录名作为插件ID
+        plugin_id = source_dir.name
+        
+        # 目标路径
+        target_dir = plugins_dir / plugin_id
+        
+        # 如果目标已存在，询问是否覆盖（这里直接覆盖）
+        if target_dir.exists():
+            shutil.rmtree(target_dir)
+        
+        # 复制整个目录
+        shutil.copytree(source_dir, target_dir)
+        
+        # 确保 plugin_utils.py 存在于 plugins 目录
+        plugins_root = plugin_service.plugins_dir.parent
+        plugin_utils_path = plugins_root / "plugin_utils.py"
+        plugin_utils_source = Path(__file__).parent.parent / "plugins" / "plugin_utils.py"
+        
+        if plugin_utils_source.exists() and not plugin_utils_path.exists():
+            print(f"[API] 复制 plugin_utils.py 到插件目录: {plugin_utils_path}")
+            shutil.copy2(plugin_utils_source, plugin_utils_path)
+        
+        return {
+            "success": True,
+            "message": f"插件 '{plugin_id}' 导入成功",
+            "plugin_id": plugin_id
+        }
+        
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"导入失败: {str(e)}")
 
 # 图片生成服务
 @app.post("/api/images/generate")

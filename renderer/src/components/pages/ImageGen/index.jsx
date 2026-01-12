@@ -124,7 +124,7 @@ const ImageGen = () => {
       } else {
         // 如果输入无效，重置为当前页
         setPageInputValue('');
-      }
+    }
     }
   };
 
@@ -330,8 +330,8 @@ const ImageGen = () => {
           <Sparkles style={{ width: '24px', height: '24px', flexShrink: 0 }} />
           <h3 style={{ fontSize: '16px', fontWeight: 'bold', margin: 0 }}>操作步骤（点击查看）</h3>
         </div>
-      </div>
-
+        </div>
+        
       {/* 操作步骤弹窗 */}
       {showStepsModal && (
         <div
@@ -348,7 +348,7 @@ const ImageGen = () => {
             zIndex: 1000,
           }}
           onClick={() => setShowStepsModal(false)}
-        >
+          >
           <div
             className="clay-card"
             style={{
@@ -411,7 +411,7 @@ const ImageGen = () => {
 
       {/* 操作按钮 */}
       <div className="clay-card" style={{ padding: '20px', marginBottom: '20px' }}>
-        <ClayButton
+              <ClayButton
           variant="primary"
           size="large"
           fullWidth
@@ -421,13 +421,13 @@ const ImageGen = () => {
           leftIcon={isGenerating ? Loader2 : Play}
         >
           {isGenerating ? '生成中...' : '开始生成图片'}
-        </ClayButton>
+              </ClayButton>
         {selectedTaskList.length === 0 && (
           <p style={{ textAlign: 'center', marginTop: '12px', color: 'var(--text-secondary)', fontSize: '14px' }}>
             请先在任务列表中选择任务
           </p>
         )}
-      </div>
+          </div>
 
       {/* 数据表格 */}
       <div className="clay-card" style={{ padding: '0', overflow: 'hidden' }}>
@@ -538,14 +538,14 @@ const ImageGen = () => {
                 )}
               </tbody>
             </table>
-          </div>
-
+                    </div>
+                    
           {/* 分页 */}
           {totalPages > 1 && (
             <div style={{ padding: '16px', borderTop: '1px solid rgba(0,0,0,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
                 共 {tasks.length} 条记录，第 {currentPage}/{totalPages} 页
-              </div>
+                      </div>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <ClayButton
                   variant="ghost"
@@ -556,19 +556,19 @@ const ImageGen = () => {
                 >
                   上一页
                 </ClayButton>
-                <ClayButton
-                  variant="ghost"
-                  size="small"
+                      <ClayButton
+                        variant="ghost"
+                        size="small"
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage >= totalPages}
                   rightIcon={ChevronRight}
-                >
+                      >
                   下一页
-                </ClayButton>
+                      </ClayButton>
+                    </div>
               </div>
-            </div>
-          )}
-      </div>
+            )}
+          </div>
 
       {/* 配置区域 */}
       {currentStep === 'config' && (

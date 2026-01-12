@@ -49,14 +49,24 @@ const MaterialLibrary = () => {
   };
 
   return (
-    <div className="material-library-page" style={{ padding: '20px' }}>
+    <div className="material-library-page" style={{ padding: '24px' }}>
       {/* 头部 */}
-      <div style={{ marginBottom: '20px' }}>
-        <h1 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Package style={{ width: '28px', height: '28px' }} />
+      <div style={{ marginBottom: '24px' }}>
+        <h1 style={{ 
+          fontSize: '28px', 
+          fontWeight: 'bold', 
+          marginBottom: '8px', 
+          display: 'flex', 
+          alignItems: 'center', 
+          gap: '12px',
+          color: 'var(--text-primary)'
+        }}>
+          <Package style={{ width: '32px', height: '32px', color: 'var(--accent-mint)' }} />
           素材库
         </h1>
-        <p style={{ color: '#666' }}>管理提示词模板、角色、场景和工作流模板</p>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>
+          管理提示词模板、角色、场景和工作流模板
+        </p>
       </div>
 
       {/* 搜索栏 */}
@@ -66,7 +76,14 @@ const MaterialLibrary = () => {
           <input
             type="text"
             className="clay-input"
-            style={{ flex: 1, padding: '10px 12px' }}
+            style={{ 
+              flex: 1, 
+              padding: '10px 12px',
+              fontSize: '14px',
+              border: 'none',
+              background: 'transparent',
+              outline: 'none'
+            }}
             placeholder="搜索模板、角色、场景或工作流..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -75,17 +92,28 @@ const MaterialLibrary = () => {
       </div>
 
       {/* 标签页导航 */}
-      <div className="tab-buttons clay-card" style={{ marginBottom: '20px', padding: '8px', display: 'flex', gap: '8px' }}>
+      <div className="tab-buttons clay-card" style={{ 
+        marginBottom: '20px', 
+        padding: '8px', 
+        display: 'flex', 
+        gap: '8px',
+        flexWrap: 'wrap'
+      }}>
         {tabs.map(tab => {
           const Icon = tab.icon;
           const count = stats[tab.id === 'prompt' ? 'promptTemplates' : tab.id === 'role' ? 'roles' : tab.id === 'scene' ? 'scenes' : 'workflows'];
+          const isActive = activeTab === tab.id;
           return (
             <ClayButton
               key={tab.id}
-              variant={activeTab === tab.id ? 'accent' : 'ghost'}
+              variant={isActive ? 'accent' : 'ghost'}
               size="small"
               onClick={() => setActiveTab(tab.id)}
               leftIcon={Icon}
+              style={{
+                minWidth: '140px',
+                justifyContent: 'center'
+              }}
             >
               {tab.label} ({count})
             </ClayButton>
